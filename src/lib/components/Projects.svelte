@@ -1,0 +1,34 @@
+<script>
+  import { reveal } from '#lib/actions/reveal.js';
+
+  let { projects, repoCount } = $props();
+</script>
+
+<section class="projects wrap" id="proyek" aria-labelledby="proyek-title">
+  <div class="section-head" use:reveal>
+    <h2 id="proyek-title">Proyek pilihan</h2>
+    <p class="section-note">Enam repo pilihan dari profil GitHub, diurutkan dari jumlah star.</p>
+  </div>
+
+  <div class="project-list">
+    {#each projects as project}
+      <a class="project reveal" use:reveal href={project.url} target="_blank" rel="noopener">
+        <span class="node" aria-hidden="true"></span>
+        <span class="project-main">
+          <span class="project-name">{project.name}</span>
+          <span class="project-desc">{project.description}</span>
+        </span>
+        <span class="project-meta">
+          <span class="lang"><i class="lang-dot" style="--c:{project.color}" aria-hidden="true"></i>{project.language}</span>
+          <span class="meta-stars"><span aria-hidden="true">★</span> {project.stars}</span>
+          {#if project.forks > 0}
+            <span class="meta-forks">{project.forks} fork</span>
+          {/if}
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+    {/each}
+  </div>
+
+  <a class="more" href="https://github.com/LT-SYAII?tab=repositories" target="_blank" rel="noopener">Lihat semua {repoCount} repo di GitHub <span aria-hidden="true">↗</span></a>
+</section>
