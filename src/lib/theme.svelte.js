@@ -7,6 +7,7 @@ export function initTheme() {
 export function setTheme(next) {
   themeState.value = next;
   document.documentElement.dataset.theme = next;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0C0C0B' : '#F4F3EF');
   try {
     localStorage.setItem('theme', next);
   } catch {

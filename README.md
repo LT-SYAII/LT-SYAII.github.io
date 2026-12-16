@@ -22,8 +22,8 @@ src/
     data.js                  Profil, daftar proyek pilihan, tautan (fallback)
     github.js                Helper fetch GitHub API
     actions/reveal.js        Action IntersectionObserver untuk animasi reveal
-    assets/                  avatar.png + favicon.svg
-    components/              Header, Hero, ProfileCard, Projects, About, Footer
+    assets/                  avatar.png, favicon.svg, devicons/
+    components/              Header, Hero, ProfileCard, Stack, Projects, About, Footer
   routes/
     +layout.svelte           Header/footer global, font, app.css
     +layout.js               prerender = true

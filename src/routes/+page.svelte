@@ -1,18 +1,15 @@
 <script>
   import { onMount } from 'svelte';
   import Hero from '#lib/components/Hero.svelte';
-  import Marquee from '#lib/components/Marquee.svelte';
+  import Stack from '#lib/components/Stack.svelte';
   import Projects from '#lib/components/Projects.svelte';
   import About from '#lib/components/About.svelte';
-  import { USER, profile, curatedProjects, languageFallback, languageColors } from '#lib/data.js';
+  import { USER, profile, curatedProjects } from '#lib/data.js';
   import { fetchProfile, fetchRepos } from '#lib/github.js';
 
   // Data tertanam dipakai saat render; angka disegarkan dari GitHub API di browser.
   let stats = $state({ ...profile.stats });
   let projects = $state(curatedProjects.map((project) => ({ ...project })));
-  let languages = $state(languageFallback.map((language) => ({ ...language })));
-
-  const marqueeItems = ['WhatsApp Bot', 'Android', 'Kotlin', 'TypeScript', 'Astro', 'Node.js', 'Open Source'];
 
   const personSchema = {
     '@context': 'https://schema.org',
@@ -48,17 +45,6 @@
           ? { ...project, stars: repo.stargazers_count, forks: repo.forks_count }
           : project;
       });
-
-      const counts = new Map();
-      for (const repo of repos) {
-        if (repo.fork) continue;
-        const name = repo.language ?? 'Lainnya';
-        counts.set(name, (counts.get(name) ?? 0) + 1);
-      }
-      languages = [...counts.entries()]
-        .map(([name, count]) => ({ name, count, color: languageColors[name] ?? '#5B655C' }))
-        .sort((a, b) => b.count - a.count)
-        .slice(0, 6);
     })();
   });
 </script>
@@ -77,7 +63,7 @@
 
 <main id="main">
   <Hero {stats} />
-  <Marquee items={marqueeItems} />
+  <Stack />
   <Projects {projects} repoCount={stats.repos} />
-  <About {languages} />
+  <About />
 </main>

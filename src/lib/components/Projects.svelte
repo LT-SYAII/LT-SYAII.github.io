@@ -2,6 +2,7 @@
   import { flip } from 'svelte/animate';
   import { fade } from 'svelte/transition';
   import { reveal } from '#lib/actions/reveal.js';
+  import { iconFor } from '#lib/tech.js';
 
   let { projects, repoCount } = $props();
 
@@ -33,9 +34,9 @@
         href={project.url}
         target="_blank"
         rel="noopener"
-        animate:flip={{ duration: 280 }}
-        in:fade={{ duration: 220 }}
-        out:fade={{ duration: 120 }}
+        animate:flip={{ duration: 380 }}
+        in:fade={{ duration: 300 }}
+        out:fade={{ duration: 180 }}
       >
         <span class="node" aria-hidden="true"></span>
         <span class="project-main">
@@ -43,7 +44,7 @@
           <span class="project-desc">{project.description}</span>
         </span>
         <span class="project-meta">
-          <span class="lang"><i class="lang-dot" style="--c:{project.color}" aria-hidden="true"></i>{project.language}</span>
+          <span class="lang"><span class="tech-icon tech-icon-sm" style="--icon:url('{iconFor(project.language)}')" aria-hidden="true"></span>{project.language}</span>
           <span class="meta-stars"><span aria-hidden="true">★</span> {project.stars}</span>
           {#if project.forks > 0}
             <span class="meta-forks">{project.forks} fork</span>

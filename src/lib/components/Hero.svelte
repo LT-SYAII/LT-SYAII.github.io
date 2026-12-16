@@ -13,7 +13,7 @@
     <div class="hero-main">
       <h1 class="hero-name">
         <span class="line"><span class="line-inner">BANG</span></span>
-        <span class="line"><span class="line-inner">SYAII<span class="cursor" aria-hidden="true"></span><img class="hero-avatar" src={avatar} alt="" width="400" height="400" /></span></span>
+        <span class="line"><span class="line-inner">SYAII<img class="hero-avatar" src={avatar} alt="" width="400" height="400" /></span></span>
       </h1>
       <p class="status"><span class="status-dot" aria-hidden="true"></span>Terbuka untuk kolaborasi</p>
       <p class="hero-lede">Saya membangun perkakas kecil yang dipakai sehari-hari: bot WhatsApp, aplikasi Android, dan utilitas web. Proyek-proyeknya terbuka di GitHub untuk dipakai dan dikembangkan.</p>

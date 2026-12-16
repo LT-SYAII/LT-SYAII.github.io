@@ -24,19 +24,16 @@
 <header class="site-header" class:is-scrolled={scrolled}>
   <span class="scroll-progress" style="transform: scaleX({progress})" aria-hidden="true"></span>
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="LT-SYAII, kembali ke atas">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <rect width="64" height="64" rx="14" fill="#0E130F" />
-        <path d="M18 22l12 10-12 10" stroke="#EDF0E9" stroke-width="6" fill="none" stroke-linecap="square" />
-        <rect x="34" y="36" width="12" height="6" fill="#26D366" />
-      </svg>
-      LT-SYAII
-    </a>
+    <a class="brand" href="#top" aria-label="BANG SYAII, kembali ke atas">BANG SYAII<span class="brand-dot">.</span></a>
     <nav class="nav" aria-label="Navigasi utama">
       <a href="#proyek">Proyek</a>
+      <a href="#stack">Stack</a>
       <a href="#tentang">Tentang</a>
-      <button class="palette-trigger" onclick={openPalette} aria-label="Buka command palette">
-        <span class="palette-label" aria-hidden="true">Cari</span>
+      <button class="palette-trigger" onclick={openPalette} aria-label="Buka pencarian">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4 4" />
+        </svg>
         <kbd aria-hidden="true">⌘K</kbd>
       </button>
       <ThemeToggle />

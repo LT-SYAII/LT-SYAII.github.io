@@ -11,7 +11,7 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <p class="footer-kicker">terbuka untuk proyek baru</p>
+        <p class="footer-kicker">Terbuka untuk proyek baru</p>
         <p class="footer-cta">Punya ide yang butuh dieksekusi?</p>
       </div>
       <a class="footer-link" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">Mulai dari GitHub <span aria-hidden="true">↗</span></a>

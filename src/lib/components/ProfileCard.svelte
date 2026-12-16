@@ -1,21 +1,31 @@
 <script>
+  import avatar from '#lib/assets/avatar.png';
   import { profile } from '#lib/data.js';
+
+  const facts = [
+    { label: 'Situs', value: profile.website },
+    { label: 'Organisasi', value: profile.org },
+    { label: 'Bergabung', value: '2024' },
+    { label: 'Status', value: 'Terbuka' }
+  ];
 </script>
 
-<aside class="profile-card" aria-label="Ringkasan profil GitHub">
-  <div class="card-bar">
-    <span class="dot" aria-hidden="true"></span>
-    <span class="dot" aria-hidden="true"></span>
-    <span class="dot" aria-hidden="true"></span>
-    <span class="card-title">LT-SYAII ~ profile.json</span>
+<aside class="profile-card" aria-label="Ringkasan profil">
+  <div class="profile-head">
+    <img class="profile-avatar" src={avatar} alt="" width="400" height="400" />
+    <div class="profile-id">
+      <p class="profile-name">{profile.name}</p>
+      <p class="profile-meta">@{profile.handle} · {profile.org}</p>
+    </div>
   </div>
-  <dl>
-    <div class="row"><dt>login</dt><dd>"{profile.handle}"</dd></div>
-    <div class="row"><dt>name</dt><dd>"{profile.name}"</dd></div>
-    <div class="row"><dt>org</dt><dd>"{profile.org}"</dd></div>
-    <div class="row"><dt>website</dt><dd>"{profile.website}"</dd></div>
-    <div class="row"><dt>joined</dt><dd>"{profile.joined}"</dd></div>
-    <div class="row"><dt>hireable</dt><dd class="val-green">true</dd></div>
+
+  <dl class="profile-facts">
+    {#each facts as fact}
+      <div class="fact"><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+    {/each}
   </dl>
-  <div class="card-foot"><span aria-hidden="true">$</span> gh api users/LT-SYAII <span class="block-cursor" aria-hidden="true"></span></div>
+
+  <a class="profile-link" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">
+    Buka profil GitHub <span aria-hidden="true">↗</span>
+  </a>
 </aside>

@@ -8,6 +8,7 @@
   const commands = [
     { label: 'Ke bagian atas', group: 'Navigasi', run: () => scrollToId('top') },
     { label: 'Proyek pilihan', group: 'Navigasi', run: () => scrollToId('proyek') },
+    { label: 'Stack', group: 'Navigasi', run: () => scrollToId('stack') },
     { label: 'Tentang', group: 'Navigasi', run: () => scrollToId('tentang') },
     { label: 'Buka GitHub @LT-SYAII', group: 'Tautan', run: () => openUrl('https://github.com/LT-SYAII') },
     ...links.map((link) => ({
@@ -93,7 +94,10 @@
       in:fly={{ y: -10, duration: 180 }}
     >
       <div class="palette-search">
-        <span class="palette-prompt" aria-hidden="true">&gt;</span>
+        <svg class="icon icon-sm palette-prompt" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4 4" />
+        </svg>
         <input
           bind:this={input}
           bind:value={query}
