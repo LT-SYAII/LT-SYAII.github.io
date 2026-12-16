@@ -44,7 +44,7 @@
           <span class="project-desc">{project.description}</span>
         </span>
         <span class="project-meta">
-          <span class="lang"><span class="tech-icon tech-icon-sm" style="--icon:url('{iconFor(project.language)}')" aria-hidden="true"></span>{project.language}</span>
+          <span class="lang"><img class="tech-icon tech-icon-sm" src={iconFor(project.language)} alt="" width="13" height="13" loading="lazy" />{project.language}</span>
           <span class="meta-stars"><span aria-hidden="true">★</span> {project.stars}</span>
           {#if project.forks > 0}
             <span class="meta-forks">{project.forks} fork</span>

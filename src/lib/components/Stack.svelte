@@ -12,7 +12,7 @@
   <ul class="stack-grid">
     {#each techStack as tech}
       <li class="stack-item" use:reveal>
-        <span class="tech-icon" style="--icon:url('{tech.icon}')" aria-hidden="true"></span>
+        <img class="tech-icon" src={tech.icon} alt="" width="26" height="26" loading="lazy" />
         <span class="stack-name">{tech.name}</span>
       </li>
     {/each}

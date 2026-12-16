@@ -2,14 +2,14 @@
 
 Situs portofolio untuk mempromosikan profil GitHub [@LT-SYAII](https://github.com/LT-SYAII), dibangun dengan **SvelteKit** + **adapter-static**, dan dideploy ke **GitHub Pages**.
 
-Live: https://lt-syaii.github.io/porto/
+Live: https://lt-syaii.github.io/
 
 ## Stack
 
 - SvelteKit 3 (Svelte 5, mode runes)
 - Vite 8
 - `@sveltejs/adapter-static` (output prerender murni, tanpa server)
-- Font: Bricolage Grotesque + JetBrains Mono (Google Fonts)
+- Font: Instrument Sans + Instrument Serif (Google Fonts)
 - Tanpa dependency runtime lain
 
 ## Struktur
@@ -49,9 +49,8 @@ npm run preview    # cek hasil build
 
 Workflow `.github/workflows/deploy.yml` otomatis build dan deploy ke GitHub Pages setiap push ke `main`.
 
-- Build memakai `BASE_PATH=/porto` karena ini GitHub Pages *project site* (`https://lt-syaii.github.io/porto/`).
-- Kalau nama repo berubah, sesuaikan `BASE_PATH` di workflow.
-- Untuk custom domain di root (misalnya `bang.syaii.sbs`), set `BASE_PATH` menjadi kosong dan tambahkan file `static/CNAME` berisi domainnya.
+- Repo ini adalah GitHub Pages *user site* (`LT-SYAII.github.io`), jadi situs tampil di root `https://lt-syaii.github.io/` tanpa `BASE_PATH`.
+- Untuk custom domain (misalnya `bang.syaii.sbs`), tambahkan file `static/CNAME` berisi domainnya.
 
 ## Mengubah konten
 

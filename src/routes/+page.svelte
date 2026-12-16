@@ -56,7 +56,7 @@
   <meta property="og:title" content="BANG SYAII · Portofolio Developer" />
   <meta property="og:description" content="Bot WhatsApp, aplikasi Android, dan utilitas web open source dari @LT-SYAII." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/162920276?v=4" />
-  <meta property="og:url" content="https://lt-syaii.github.io/porto/" />
+  <meta property="og:url" content="https://lt-syaii.github.io/" />
   <meta name="twitter:card" content="summary" />
   {@html `<script type="application/ld+json">${JSON.stringify(personSchema)}</script>`}
 </svelte:head>

@@ -521,16 +521,18 @@ kbd {
   width: 26px;
   height: 26px;
   flex: none;
-  background-color: currentColor;
-  -webkit-mask-image: var(--icon);
-  mask-image: var(--icon);
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  /* Devicon berwarna dijadikan monokrom: hitam di tema terang, putih di tema gelap. */
+  --icon-filter: brightness(0);
+  filter: var(--icon-filter);
+  transition: filter 0.45s var(--ease);
 }
+[data-theme='dark'] .tech-icon { --icon-filter: brightness(0) invert(1); }
+.stack-item:hover .tech-icon,
+.project:hover .tech-icon,
+.project:focus-visible .tech-icon { --icon-filter: brightness(0) invert(1); }
+[data-theme='dark'] .stack-item:hover .tech-icon,
+[data-theme='dark'] .project:hover .tech-icon,
+[data-theme='dark'] .project:focus-visible .tech-icon { --icon-filter: brightness(0); }
 .tech-icon-sm { width: 13px; height: 13px; }
 
 /* ---------- projects ---------- */

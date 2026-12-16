@@ -32,8 +32,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          BASE_PATH: /porto
 
       - name: Upload artifact Pages
         uses: actions/upload-pages-artifact@v3
