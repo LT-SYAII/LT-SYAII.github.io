@@ -6,7 +6,7 @@ export const profile = {
   org: 'SantaMonica',
   website: 'bang.syaii.sbs',
   joined: '2024-03-10',
-  stats: { repos: 24, followers: 78, following: 32, gists: 12 }
+  stats: { repos: 25, followers: 78, following: 32, gists: 12 }
 };
 
 export const curatedProjects = [
@@ -72,3 +72,25 @@ export const links = [
   { label: 'Tikio', url: 'https://tikio.syaii.my.id', display: 'tikio.syaii.my.id' },
   { label: 'Demo REST API', url: 'https://my-rest-api-six-phi.vercel.app', display: 'my-rest-api-six-phi.vercel.app' }
 ];
+
+// Distribusi bahasa repo publik (snapshot; disegarkan dari GitHub API di browser).
+export const languageFallback = [
+  { name: 'JavaScript', count: 6, color: '#C9A900' },
+  { name: 'Kotlin', count: 2, color: '#7F52D9' },
+  { name: 'Astro', count: 2, color: '#FF5D01' },
+  { name: 'TypeScript', count: 1, color: '#3178C6' },
+  { name: 'Go', count: 1, color: '#00ADD8' },
+  { name: 'Lainnya', count: 4, color: '#5B655C' }
+];
+
+export const languageColors = {
+  TypeScript: '#3178C6',
+  JavaScript: '#C9A900',
+  Kotlin: '#7F52D9',
+  Astro: '#FF5D01',
+  Go: '#00ADD8',
+  CSS: '#663399',
+  HTML: '#E34C26',
+  Shell: '#89E051',
+  Lainnya: '#5B655C'
+};

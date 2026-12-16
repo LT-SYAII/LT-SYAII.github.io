@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#EDF0E9" />
     <script>
-      document.documentElement.classList.remove('no-js');
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme = stored || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          /* mode privat: pakai tema default */
+        }
+        document.documentElement.classList.remove('no-js');
+      })();
     </script>
     %sveltekit.head%
   </head>

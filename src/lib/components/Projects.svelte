@@ -1,7 +1,15 @@
 <script>
+  import { flip } from 'svelte/animate';
+  import { fade } from 'svelte/transition';
   import { reveal } from '#lib/actions/reveal.js';
 
   let { projects, repoCount } = $props();
+
+  let active = $state('Semua');
+  const languages = $derived(['Semua', ...new Set(projects.map((project) => project.language))]);
+  const filtered = $derived(
+    active === 'Semua' ? projects : projects.filter((project) => project.language === active)
+  );
 </script>
 
 <section class="projects wrap" id="proyek" aria-labelledby="proyek-title">
@@ -10,9 +18,25 @@
     <p class="section-note">Enam repo pilihan dari profil GitHub, diurutkan dari jumlah star.</p>
   </div>
 
+  <div class="chips" role="group" aria-label="Filter proyek berdasarkan bahasa" use:reveal>
+    {#each languages as language}
+      <button class="chip" class:active={active === language} onclick={() => (active = language)} aria-pressed={active === language}>
+        {language}
+      </button>
+    {/each}
+  </div>
+
   <div class="project-list">
-    {#each projects as project}
-      <a class="project reveal" use:reveal href={project.url} target="_blank" rel="noopener">
+    {#each filtered as project (project.name)}
+      <a
+        class="project"
+        href={project.url}
+        target="_blank"
+        rel="noopener"
+        animate:flip={{ duration: 280 }}
+        in:fade={{ duration: 220 }}
+        out:fade={{ duration: 120 }}
+      >
         <span class="node" aria-hidden="true"></span>
         <span class="project-main">
           <span class="project-name">{project.name}</span>

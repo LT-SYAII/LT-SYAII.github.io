@@ -2,6 +2,7 @@
   import favicon from '#lib/assets/favicon.svg';
   import Header from '#lib/components/Header.svelte';
   import Footer from '#lib/components/Footer.svelte';
+  import CommandPalette from '#lib/components/CommandPalette.svelte';
   import '../app.css';
 
   let { children } = $props();
@@ -18,3 +19,5 @@
 <Header />
 {@render children()}
 <Footer />
+<CommandPalette />
+<div class="grain" aria-hidden="true"></div>

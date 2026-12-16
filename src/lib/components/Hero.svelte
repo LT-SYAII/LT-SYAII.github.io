@@ -1,11 +1,14 @@
 <script>
   import avatar from '#lib/assets/avatar.png';
   import ProfileCard from './ProfileCard.svelte';
+  import SignalField from './SignalField.svelte';
+  import CountUp from './CountUp.svelte';
 
   let { stats } = $props();
 </script>
 
 <section class="hero wrap" id="top">
+  <SignalField />
   <div class="hero-grid">
     <div class="hero-main">
       <h1 class="hero-name">
@@ -25,19 +28,19 @@
 
   <div class="stats">
     <div class="stat">
-      <span class="stat-num">{stats.repos}</span>
+      <span class="stat-num"><CountUp value={stats.repos} /></span>
       <span class="stat-label">repo publik</span>
     </div>
     <div class="stat">
-      <span class="stat-num">{stats.followers}</span>
+      <span class="stat-num"><CountUp value={stats.followers} /></span>
       <span class="stat-label">follower</span>
     </div>
     <div class="stat">
-      <span class="stat-num">{stats.following}</span>
+      <span class="stat-num"><CountUp value={stats.following} /></span>
       <span class="stat-label">following</span>
     </div>
     <div class="stat">
-      <span class="stat-num">{stats.gists}</span>
+      <span class="stat-num"><CountUp value={stats.gists} /></span>
       <span class="stat-label">gist publik</span>
     </div>
   </div>
