@@ -9,6 +9,7 @@
   const commands = [
     { label: 'Ke bagian atas', group: 'Navigasi', run: () => scrollToId('top') },
     { label: 'Proyek pilihan', group: 'Navigasi', run: () => scrollToId('proyek') },
+    { label: 'Aktivitas', group: 'Navigasi', run: () => scrollToId('aktivitas') },
     { label: 'Stack', group: 'Navigasi', run: () => scrollToId('stack') },
     { label: 'Tentang', group: 'Navigasi', run: () => scrollToId('tentang') },
     { label: 'Kontak', group: 'Navigasi', run: () => scrollToId('kontak') },

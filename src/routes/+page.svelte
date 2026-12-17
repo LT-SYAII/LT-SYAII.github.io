@@ -3,6 +3,7 @@
   import Hero from '#lib/components/Hero.svelte';
   import Stack from '#lib/components/Stack.svelte';
   import Projects from '#lib/components/Projects.svelte';
+  import Activity from '#lib/components/Activity.svelte';
   import About from '#lib/components/About.svelte';
   import Contact from '#lib/components/Contact.svelte';
   import { USER, profile, curatedProjects } from '#lib/data.js';
@@ -66,6 +67,7 @@
   <Hero {stats} />
   <Stack />
   <Projects {projects} repoCount={stats.repos} />
+  <Activity />
   <About />
   <Contact />
 </main>
