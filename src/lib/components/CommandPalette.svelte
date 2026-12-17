@@ -1,6 +1,7 @@
 <script>
   import { tick } from 'svelte';
   import { fade, fly } from 'svelte/transition';
+  import { goto } from '$app/navigation';
   import { ui, closePalette } from '#lib/ui.svelte.js';
   import { toggleTheme } from '#lib/theme.svelte.js';
   import { links } from '#lib/data.js';
@@ -10,11 +11,13 @@
     { label: 'Proyek pilihan', group: 'Navigasi', run: () => scrollToId('proyek') },
     { label: 'Stack', group: 'Navigasi', run: () => scrollToId('stack') },
     { label: 'Tentang', group: 'Navigasi', run: () => scrollToId('tentang') },
+    { label: 'Kontak', group: 'Navigasi', run: () => scrollToId('kontak') },
+    { label: 'Buka CV', group: 'Navigasi', run: () => navigate('/cv') },
     { label: 'Buka GitHub @LT-SYAII', group: 'Tautan', run: () => openUrl('https://github.com/LT-SYAII') },
     ...links.map((link) => ({
       label: `${link.label} · ${link.display}`,
       group: 'Tautan',
-      run: () => openUrl(link.url)
+      run: () => (link.internal ? navigate(link.url) : openUrl(link.url))
     })),
     { label: 'Ganti tema terang/gelap', group: 'Aksi', run: toggleTheme }
   ];
@@ -39,11 +42,20 @@
   });
 
   function scrollToId(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const el = document.getElementById(id);
+    if (!el) {
+      goto(`/#${id}`);
+      return;
+    }
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function openUrl(url) {
     window.open(url, '_blank', 'noopener');
+  }
+
+  function navigate(url) {
+    goto(url);
   }
 
   function run(command) {

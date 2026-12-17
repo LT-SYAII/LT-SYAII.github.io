@@ -14,7 +14,10 @@
         <p class="footer-kicker">Terbuka untuk proyek baru</p>
         <p class="footer-cta">Punya ide yang butuh dieksekusi?</p>
       </div>
-      <a class="footer-link" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">Mulai dari GitHub <span aria-hidden="true">↗</span></a>
+      <div class="footer-links">
+        <a class="footer-link" href="/cv">Lihat CV <span aria-hidden="true">→</span></a>
+        <a class="footer-link" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">Mulai dari GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="footer-mark" aria-hidden="true">SYAII<span class="dot">.</span></div>
     <div class="footer-bottom">

@@ -24,11 +24,12 @@
 <header class="site-header" class:is-scrolled={scrolled}>
   <span class="scroll-progress" style="transform: scaleX({progress})" aria-hidden="true"></span>
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="BANG SYAII, kembali ke atas">BANG SYAII<span class="brand-dot">.</span></a>
+    <a class="brand" href="/#top" aria-label="BANG SYAII, kembali ke atas">BANG SYAII<span class="brand-dot">.</span></a>
     <nav class="nav" aria-label="Navigasi utama">
-      <a href="#proyek">Proyek</a>
-      <a href="#stack">Stack</a>
-      <a href="#tentang">Tentang</a>
+      <a href="/#proyek">Proyek</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#tentang">Tentang</a>
+      <a href="/#kontak">Kontak</a>
       <button class="palette-trigger" onclick={openPalette} aria-label="Buka pencarian">
         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <circle cx="11" cy="11" r="6.5" />

@@ -4,6 +4,7 @@
   import Stack from '#lib/components/Stack.svelte';
   import Projects from '#lib/components/Projects.svelte';
   import About from '#lib/components/About.svelte';
+  import Contact from '#lib/components/Contact.svelte';
   import { USER, profile, curatedProjects } from '#lib/data.js';
   import { fetchProfile, fetchRepos } from '#lib/github.js';
 
@@ -66,4 +67,5 @@
   <Stack />
   <Projects {projects} repoCount={stats.repos} />
   <About />
+  <Contact />
 </main>

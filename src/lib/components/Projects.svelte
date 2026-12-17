@@ -31,9 +31,7 @@
     {#each filtered as project (project.name)}
       <a
         class="project"
-        href={project.url}
-        target="_blank"
-        rel="noopener"
+        href="/proyek/{project.slug}"
         animate:flip={{ duration: 380 }}
         in:fade={{ duration: 300 }}
         out:fade={{ duration: 180 }}
@@ -49,7 +47,7 @@
           {#if project.forks > 0}
             <span class="meta-forks">{project.forks} fork</span>
           {/if}
-          <span class="project-arrow" aria-hidden="true">↗</span>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </span>
       </a>
     {/each}
