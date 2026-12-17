@@ -28,6 +28,8 @@ src/
     +layout.svelte           Header/footer global, font, app.css
     +layout.js               prerender = true
     +page.svelte             Halaman utama + SEO head + penyegaran data GitHub
+    cv/+page.svelte          CV yang bisa dicetak / disimpan PDF
+    proyek/[slug]/           Halaman detail per proyek (prerender semua slug)
 static/robots.txt
 ```
 
