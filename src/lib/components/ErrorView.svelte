@@ -20,6 +20,7 @@
     </p>
     <div class="error-actions">
       <a class="btn btn-solid" href="/">Kembali ke beranda <span class="arrow" aria-hidden="true">←</span></a>
+      <a class="btn btn-ghost" href="/#layanan">Lihat layanan</a>
       <a class="btn btn-ghost" href="/#proyek">Lihat proyek</a>
       <a class="btn btn-ghost" href="/cv">Buka CV</a>
     </div>

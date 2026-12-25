@@ -12,18 +12,18 @@ import svelte from '#lib/assets/devicons/svelte-original.svg?no-inline';
 import typescript from '#lib/assets/devicons/typescript-original.svg?no-inline';
 
 export const techStack = [
-  { name: 'Kotlin', icon: kotlin },
-  { name: 'TypeScript', icon: typescript },
-  { name: 'JavaScript', icon: javascript },
-  { name: 'Node.js', icon: nodejs },
-  { name: 'Astro', icon: astro },
-  { name: 'Svelte', icon: svelte },
-  { name: 'Go', icon: go },
-  { name: 'MongoDB', icon: mongodb },
-  { name: 'Android', icon: android },
-  { name: 'Linux', icon: linux },
-  { name: 'Git', icon: git },
-  { name: 'GitHub', icon: github }
+  { name: 'Kotlin', group: 'Bahasa', icon: kotlin },
+  { name: 'TypeScript', group: 'Bahasa', icon: typescript },
+  { name: 'JavaScript', group: 'Bahasa', icon: javascript },
+  { name: 'Node.js', group: 'Backend', icon: nodejs },
+  { name: 'Astro', group: 'Framework web', icon: astro },
+  { name: 'Svelte', group: 'Framework web', icon: svelte },
+  { name: 'Go', group: 'Bahasa', icon: go },
+  { name: 'MongoDB', group: 'Database', icon: mongodb },
+  { name: 'Android', group: 'Platform', icon: android },
+  { name: 'Linux', group: 'Sistem', icon: linux },
+  { name: 'Git', group: 'Alat', icon: git },
+  { name: 'GitHub', group: 'Alat', icon: github }
 ];
 
 const byName = new Map(techStack.map((tech) => [tech.name, tech.icon]));

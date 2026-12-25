@@ -5,14 +5,18 @@
   import ThemeToggle from './ThemeToggle.svelte';
   import { ui, openPalette, openMenu, closeMenu } from '#lib/ui.svelte.js';
   import { prefersReducedMotion } from '#lib/motion.js';
+  import { waLink } from '#lib/data.js';
 
   const reduceMotion = prefersReducedMotion();
 
   const menuLinks = [
+    { label: 'Layanan', href: '/#layanan' },
     { label: 'Proyek', href: '/#proyek' },
+    { label: 'Cara kerja', href: '/#proses' },
     { label: 'Stack', href: '/#stack' },
     { label: 'Aktivitas', href: '/#aktivitas' },
     { label: 'Tentang', href: '/#tentang' },
+    { label: 'FAQ', href: '/#faq' },
     { label: 'Kontak', href: '/#kontak' },
     { label: 'CV', href: '/cv' }
   ];
@@ -93,7 +97,9 @@
   <div class="wrap header-inner">
     <a class="brand" href="/#top" aria-label="BANG SYAII, kembali ke atas" onclick={closeMenu}>BANG SYAII<span class="brand-dot">.</span></a>
     <nav class="nav" aria-label="Navigasi utama">
+      <a href="/#layanan">Layanan</a>
       <a href="/#proyek">Proyek</a>
+      <a href="/#proses">Cara kerja</a>
       <a href="/#stack">Stack</a>
       <a href="/#aktivitas">Aktivitas</a>
       <a href="/#tentang">Tentang</a>
@@ -106,7 +112,7 @@
         <kbd aria-hidden="true">⌘K</kbd>
       </button>
       <ThemeToggle />
-      <a class="nav-gh" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href={waLink()} target="_blank" rel="noopener">Diskusi <span aria-hidden="true">↗</span></a>
       <button
         class="menu-toggle"
         bind:this={menuButton}
@@ -162,8 +168,11 @@
       </nav>
 
       <div class="menu-foot">
-        <a href="https://github.com/LT-SYAII" target="_blank" rel="noopener" onclick={closeMenu}>GitHub @LT-SYAII <span aria-hidden="true">↗</span></a>
-        <span>SantaMonica</span>
+        <a class="menu-wa" href={waLink()} target="_blank" rel="noopener" onclick={closeMenu}>Chat WhatsApp <span aria-hidden="true">↗</span></a>
+        <div class="menu-foot-meta">
+          <a href="https://github.com/LT-SYAII" target="_blank" rel="noopener" onclick={closeMenu}>GitHub @LT-SYAII <span aria-hidden="true">↗</span></a>
+          <span>SantaMonica · Sejak 2024</span>
+        </div>
       </div>
     </div>
   </div>

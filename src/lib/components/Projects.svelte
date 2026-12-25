@@ -5,6 +5,7 @@
   import { iconFor } from '#lib/tech.js';
   import { ui } from '#lib/ui.svelte.js';
   import { prefersReducedMotion } from '#lib/motion.js';
+  import { waLink } from '#lib/data.js';
 
   let { projects, repoCount } = $props();
   const reduceMotion = prefersReducedMotion();
@@ -18,8 +19,11 @@
 
 <section class="projects wrap" id="proyek" aria-labelledby="proyek-title">
   <div class="section-head" use:reveal>
-    <h2 id="proyek-title">Proyek pilihan</h2>
-    <p class="section-note">Enam repo pilihan dari profil GitHub, diurutkan dari jumlah star.</p>
+    <div>
+      <p class="section-kicker">02 / Bukti kerja</p>
+      <h2 id="proyek-title">Proyek yang sudah jalan.</h2>
+    </div>
+    <p class="section-note">Enam repo pilihan dari profil GitHub, diurutkan dari jumlah star. Klik satu proyek untuk melihat detail dan tautan demo.</p>
   </div>
 
   <div class="chips" role="group" aria-label="Filter proyek berdasarkan bahasa" use:reveal>
@@ -56,6 +60,7 @@
           <span class="project-desc">{project.description}</span>
         </span>
         <span class="project-meta">
+          <span class="project-kind">{project.kind}</span>
           <span class="lang"><img class="tech-icon tech-icon-sm" src={iconFor(project.language)} alt="" width="13" height="13" loading="lazy" />{project.language}</span>
           <span class="meta-stars"><span aria-hidden="true">★</span> {project.stars}</span>
           {#if project.forks > 0}
@@ -67,5 +72,8 @@
     {/each}
   </div>
 
-  <a class="more" href="https://github.com/LT-SYAII?tab=repositories" target="_blank" rel="noopener">Lihat semua {repoCount} repo di GitHub <span aria-hidden="true">↗</span></a>
+  <div class="projects-foot">
+    <a class="more" href="https://github.com/LT-SYAII?tab=repositories" target="_blank" rel="noopener">Lihat semua {repoCount} repo di GitHub <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-ghost" href={waLink('Halo Bang Syaii, saya ingin membuat proyek seperti yang ada di portofolio.')} target="_blank" rel="noopener">Diskusikan proyek serupa <span class="arrow arrow-up" aria-hidden="true">↗</span></a>
+  </div>
 </section>

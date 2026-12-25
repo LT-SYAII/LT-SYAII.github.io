@@ -207,7 +207,10 @@
 
 <section class="activity wrap" id="aktivitas" aria-labelledby="aktivitas-title">
   <div class="section-head" use:reveal>
-    <h2 id="aktivitas-title">Aktivitas</h2>
+    <div>
+      <p class="section-kicker">05 / Aktivitas</p>
+      <h2 id="aktivitas-title">Jejak kerja terbaru.</h2>
+    </div>
     <p class="section-note">Heatmap dan event publik terakhir dari GitHub Events API. Klik satu hari untuk memfilter daftar.</p>
   </div>
 

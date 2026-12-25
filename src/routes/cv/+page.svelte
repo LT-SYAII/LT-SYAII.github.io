@@ -1,8 +1,16 @@
 <script>
-  import { profile, socials, curatedProjects } from '#lib/data.js';
+  import {
+    profile,
+    socials,
+    curatedProjects,
+    services,
+    WHATSAPP_DISPLAY,
+    SITE_URL
+  } from '#lib/data.js';
   import { techStack } from '#lib/tech.js';
 
   const year = new Date().getFullYear();
+  const siteDisplay = SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   function printCv() {
     window.print();
@@ -11,24 +19,28 @@
 
 <svelte:head>
   <title>CV · BANG SYAII</title>
-  <meta name="description" content="CV BANG SYAII (@LT-SYAII): pengembang perangkat lunak open source di SantaMonica." />
+  <meta
+    name="description"
+    content="CV BANG SYAII (@LT-SYAII): freelance web & app developer di SantaMonica. Layanan website, aplikasi web, REST API, Android, dan bot WhatsApp."
+  />
 </svelte:head>
 
 <main id="main">
   <div class="cv wrap">
     <div class="cv-toolbar">
       <a class="detail-back" href="/"><span aria-hidden="true">←</span> Kembali ke beranda</a>
+      <a class="detail-back" href="/#layanan"><span aria-hidden="true">→</span> Lihat layanan</a>
       <button class="btn btn-solid" onclick={printCv}>Cetak / simpan PDF <span aria-hidden="true">↓</span></button>
     </div>
 
     <article class="cv-sheet" aria-label="Curriculum Vitae BANG SYAII">
       <header class="cv-head">
         <h1>BANG SYAII</h1>
-        <p class="cv-role">Pengembang perangkat lunak · SantaMonica</p>
+        <p class="cv-role">{profile.role} · {profile.org}</p>
         <p class="cv-contact">
-          <span>bang.syaii.sbs</span>
+          <span>{siteDisplay}</span>
           <span>github.com/LT-SYAII</span>
-          <span>+62 819-1009-4713</span>
+          <span>{WHATSAPP_DISPLAY}</span>
           <span>@bang_syaii</span>
         </p>
       </header>
@@ -37,9 +49,21 @@
         <h2>Profil</h2>
         <p>
           Pengembang perangkat lunak yang aktif di GitHub sejak 2024 sebagai <strong>@LT-SYAII</strong>, bagian dari
-          SantaMonica. Membangun bot WhatsApp, aplikasi Android, dan utilitas web open source dengan Kotlin,
-          TypeScript, JavaScript, dan Node.js. Terbuka untuk kolaborasi dan proyek baru.
+          {profile.org}. Membangun website, aplikasi web, REST API, aplikasi Android, dan bot WhatsApp dengan Kotlin,
+          TypeScript, JavaScript, Node.js, dan Astro. Terbuka untuk proyek freelance website dan aplikasi.
         </p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Layanan freelance</h2>
+        <ul class="cv-services">
+          {#each services as service}
+            <li>
+              <strong>{service.title}</strong>
+              <span>{service.summary}</span>
+            </li>
+          {/each}
+        </ul>
       </section>
 
       <section class="cv-section">
@@ -57,11 +81,11 @@
           {#each curatedProjects as project}
             <li>
               <div class="cv-project-head">
-                <strong>{project.name}</strong>
+                <strong>{project.name} <span class="cv-project-kind">{project.kind}</span></strong>
                 <span class="cv-project-meta">{project.language} · ★ {project.stars}{project.forks > 0 ? ` · ${project.forks} fork` : ''}</span>
               </div>
               <p>{project.description}</p>
-              <span class="cv-url">github.com/LT-SYAII/{project.name}</span>
+              <span class="cv-url">{project.url.replace('https://', '')}</span>
             </li>
           {/each}
         </ul>
@@ -83,7 +107,7 @@
           {#each socials as social}
             <li><span>{social.label}</span><span>{social.handle}</span></li>
           {/each}
-          <li><span>Situs pribadi</span><span>bang.syaii.sbs</span></li>
+          <li><span>Situs</span><span>{siteDisplay}</span></li>
         </ul>
       </section>
 

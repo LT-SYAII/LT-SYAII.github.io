@@ -12,8 +12,11 @@
 
 <section class="stack wrap" id="stack" aria-labelledby="stack-title">
   <div class="section-head" use:reveal>
-    <h2 id="stack-title">Stack</h2>
-    <p class="section-note">Perkakas yang paling sering saya pakai. Teknologi yang punya proyek bisa diklik untuk memfilter daftar proyek.</p>
+    <div>
+      <p class="section-kicker">04 / Perkakas</p>
+      <h2 id="stack-title">Stack yang saya pakai.</h2>
+    </div>
+    <p class="section-note">Perkakas yang muncul di proyek nyata. Teknologi yang punya proyek bisa diklik untuk memfilter daftar proyek di atas.</p>
   </div>
 
   <ul class="stack-grid">
@@ -27,13 +30,19 @@
             aria-label="Tampilkan {count} proyek {tech.name}"
           >
             <img class="tech-icon" src={tech.icon} alt="" width="26" height="26" loading="lazy" />
-            <span class="stack-name">{tech.name}</span>
+            <span class="stack-text">
+              <span class="stack-name">{tech.name}</span>
+              <span class="stack-kind">{tech.group}</span>
+            </span>
             <span class="stack-count" aria-hidden="true">{count} proyek</span>
           </button>
         {:else}
           <div class="stack-item">
             <img class="tech-icon" src={tech.icon} alt="" width="26" height="26" loading="lazy" />
-            <span class="stack-name">{tech.name}</span>
+            <span class="stack-text">
+              <span class="stack-name">{tech.name}</span>
+              <span class="stack-kind">{tech.group}</span>
+            </span>
           </div>
         {/if}
       </li>

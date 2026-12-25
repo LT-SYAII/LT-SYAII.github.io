@@ -3,6 +3,7 @@
   import ProfileCard from './ProfileCard.svelte';
   import SignalField from './SignalField.svelte';
   import CountUp from './CountUp.svelte';
+  import { capabilities, waLink } from '#lib/data.js';
 
   let { stats } = $props();
 </script>
@@ -11,19 +12,33 @@
   <SignalField />
   <div class="hero-grid">
     <div class="hero-main">
+      <p class="hero-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        Freelance web &amp; aplikasi · Menerima proyek baru
+      </p>
       <h1 class="hero-name">
         <span class="line"><span class="line-inner">BANG</span></span>
-        <span class="line"><span class="line-inner">SYAII<img class="hero-avatar" src={avatar} alt="" width="400" height="400" /></span></span>
+        <span class="line"><span class="line-inner">SYAII<img class="hero-avatar" src={avatar} alt="" width="400" height="400" fetchpriority="high" /></span></span>
       </h1>
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Terbuka untuk kolaborasi</p>
-      <p class="hero-lede">Saya membangun perkakas kecil yang dipakai sehari-hari: bot WhatsApp, aplikasi Android, dan utilitas web. Proyek-proyeknya terbuka di GitHub untuk dipakai dan dikembangkan.</p>
+      <p class="hero-statement">Website dan aplikasi yang rapi, dari ide sampai siap dipakai.</p>
+      <p class="hero-lede">Saya membangun website, aplikasi web, aplikasi Android, dan bot WhatsApp. Proyek open source saya terbuka di GitHub, dan sekarang saya membuka jasa pembuatan website dan aplikasi untuk kebutuhan pribadi maupun usaha.</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#proyek">Lihat proyek <span class="arrow" aria-hidden="true">↓</span></a>
-        <a class="btn btn-ghost" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">github.com/LT-SYAII <span class="arrow arrow-up" aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href={waLink()} target="_blank" rel="noopener">Diskusikan proyek <span class="arrow arrow-up" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="#layanan">Lihat layanan <span class="arrow" aria-hidden="true">↓</span></a>
       </div>
+      <p class="hero-alt"><a href="#proyek">Lihat dulu proyek yang sudah dikerjakan</a></p>
     </div>
 
     <ProfileCard />
+  </div>
+
+  <div class="capabilities" aria-label="Jenis pekerjaan yang bisa dikerjakan">
+    <span class="capabilities-label">Bisa dikerjakan</span>
+    <ul class="capabilities-list">
+      {#each capabilities as item}
+        <li>{item}</li>
+      {/each}
+    </ul>
   </div>
 
   <div class="stats">
@@ -44,4 +59,5 @@
       <span class="stat-label">gist publik</span>
     </div>
   </div>
+  <p class="stat-source">Angka publik disegarkan dari GitHub API untuk @LT-SYAII.</p>
 </section>

@@ -4,7 +4,7 @@
   let { value = 0, duration = 850 } = $props();
 
   let el;
-  let display = $state(0);
+  let display = $state(Number(value) || 0);
   let inView = $state(false);
   let current = 0;
 
@@ -12,6 +12,7 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       inView = true;
       duration = 0;
+      return;
     }
 
     if (!('IntersectionObserver' in window)) {
@@ -19,6 +20,8 @@
       return;
     }
 
+    display = 0;
+    current = 0;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) return;

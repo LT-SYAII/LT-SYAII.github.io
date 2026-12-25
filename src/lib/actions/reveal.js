@@ -8,6 +8,8 @@ export function reveal(node) {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  node.classList.add('reveal');
+
   if (reduced || !('IntersectionObserver' in window)) {
     node.classList.add('in-view');
     return;

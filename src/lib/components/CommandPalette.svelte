@@ -4,56 +4,36 @@
   import { goto } from '$app/navigation';
   import { ui, closePalette, showToast } from '#lib/ui.svelte.js';
   import { toggleTheme } from '#lib/theme.svelte.js';
-  import { links, curatedProjects, socials } from '#lib/data.js';
+  import { links, curatedProjects, socials, services, briefTemplate, waLink } from '#lib/data.js';
   import { prefersReducedMotion } from '#lib/motion.js';
+  import { copyText } from '#lib/clipboard.js';
 
   const reduceMotion = prefersReducedMotion();
 
-  async function copyText(text) {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {
-      /* izin clipboard ditolak: coba cara lama */
-    }
-    try {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand('copy');
-      area.remove();
-      return ok;
-    } catch {
-      return false;
-    }
-  }
-
   const commands = [
     { label: 'Ke bagian atas', group: 'Navigasi', run: () => scrollToId('top') },
+    { label: 'Layanan freelance', keywords: 'jasa website aplikasi', group: 'Navigasi', run: () => scrollToId('layanan') },
     { label: 'Proyek pilihan', group: 'Navigasi', run: () => scrollToId('proyek') },
+    { label: 'Cara kerja', keywords: 'proses alur tahapan', group: 'Navigasi', run: () => scrollToId('proses') },
+    { label: 'Stack', keywords: 'teknologi tools', group: 'Navigasi', run: () => scrollToId('stack') },
     { label: 'Aktivitas', group: 'Navigasi', run: () => scrollToId('aktivitas') },
-    { label: 'Stack', group: 'Navigasi', run: () => scrollToId('stack') },
     { label: 'Tentang', group: 'Navigasi', run: () => scrollToId('tentang') },
+    { label: 'FAQ', keywords: 'pertanyaan umum biaya revisi', group: 'Navigasi', run: () => scrollToId('faq') },
     { label: 'Kontak', group: 'Navigasi', run: () => scrollToId('kontak') },
     { label: 'Buka CV', keywords: 'curriculum vitae resume', group: 'Navigasi', run: () => navigate('/cv') },
+    ...services.map((service) => ({
+      label: `Layanan: ${service.title}`,
+      keywords: `${service.summary} ${service.tech.join(' ')}`,
+      group: 'Layanan',
+      run: () => scrollToId(`layanan-${service.slug}`)
+    })),
     ...curatedProjects.map((project) => ({
       label: `Buka proyek ${project.name}`,
-      keywords: `${project.language} ${project.description}`,
+      keywords: `${project.language} ${project.kind} ${project.description}`,
       group: 'Proyek',
       run: () => navigate(`/proyek/${project.slug}`)
     })),
-    { label: 'Buka GitHub @LT-SYAII', group: 'Tautan', run: () => openUrl('https://github.com/LT-SYAII') },
-    ...links.map((link) => ({
-      label: `${link.label} · ${link.display}`,
-      group: 'Tautan',
-      run: () => (link.internal ? navigate(link.url) : openUrl(link.url))
-    })),
+    { label: 'Chat via WhatsApp', keywords: 'kontak diskusi wa', group: 'Aksi', run: () => openUrl(waLink()) },
     {
       label: 'Salin nomor WhatsApp',
       keywords: socials[0].handle + ' wa',
@@ -63,6 +43,21 @@
         showToast(ok ? 'Nomor WhatsApp disalin' : `Gagal menyalin, salin manual: ${socials[0].handle}`);
       }
     },
+    {
+      label: 'Salin template brief proyek',
+      keywords: 'template kebutuhan brief',
+      group: 'Aksi',
+      run: async () => {
+        const ok = await copyText(briefTemplate);
+        showToast(ok ? 'Template brief disalin' : 'Gagal menyalin. Salin manual dari bagian kontak.');
+      }
+    },
+    { label: 'Buka GitHub @LT-SYAII', group: 'Tautan', run: () => openUrl('https://github.com/LT-SYAII') },
+    ...links.map((link) => ({
+      label: `${link.label} · ${link.display}`,
+      group: 'Tautan',
+      run: () => (link.internal ? navigate(link.url) : openUrl(link.url))
+    })),
     { label: 'Ganti tema terang/gelap', group: 'Aksi', run: toggleTheme }
   ];
 
@@ -172,7 +167,7 @@
           bind:this={input}
           bind:value={query}
           oninput={() => (index = 0)}
-          placeholder="Cari bagian, proyek, tautan, atau aksi…"
+          placeholder="Cari layanan, proyek, tautan, atau aksi…"
           aria-label="Cari perintah"
         />
         <kbd>esc</kbd>
