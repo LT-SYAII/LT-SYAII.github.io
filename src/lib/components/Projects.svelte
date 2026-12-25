@@ -3,11 +3,14 @@
   import { fade } from 'svelte/transition';
   import { reveal } from '#lib/actions/reveal.js';
   import { iconFor } from '#lib/tech.js';
+  import { ui } from '#lib/ui.svelte.js';
+  import { prefersReducedMotion } from '#lib/motion.js';
 
   let { projects, repoCount } = $props();
+  const reduceMotion = prefersReducedMotion();
 
-  let active = $state('Semua');
   const languages = $derived(['Semua', ...new Set(projects.map((project) => project.language))]);
+  const active = $derived(languages.includes(ui.projectFilter) ? ui.projectFilter : 'Semua');
   const filtered = $derived(
     active === 'Semua' ? projects : projects.filter((project) => project.language === active)
   );
@@ -21,24 +24,35 @@
 
   <div class="chips" role="group" aria-label="Filter proyek berdasarkan bahasa" use:reveal>
     {#each languages as language}
-      <button class="chip" class:active={active === language} onclick={() => (active = language)} aria-pressed={active === language}>
+      <button
+        class="chip"
+        class:active={active === language}
+        onclick={() => (ui.projectFilter = language)}
+        aria-pressed={active === language}
+      >
         {language}
       </button>
     {/each}
   </div>
+
+  <p class="sr-only" aria-live="polite">
+    {active === 'Semua'
+      ? `Menampilkan semua ${filtered.length} proyek`
+      : `Menampilkan ${filtered.length} proyek ${active}`}
+  </p>
 
   <div class="project-list">
     {#each filtered as project (project.name)}
       <a
         class="project"
         href="/proyek/{project.slug}"
-        animate:flip={{ duration: 380 }}
-        in:fade={{ duration: 300 }}
-        out:fade={{ duration: 180 }}
+        animate:flip={{ duration: reduceMotion ? 0 : 380 }}
+        in:fade={{ duration: reduceMotion ? 0 : 300 }}
+        out:fade={{ duration: reduceMotion ? 0 : 180 }}
       >
         <span class="node" aria-hidden="true"></span>
         <span class="project-main">
-          <span class="project-name">{project.name}</span>
+          <span class="project-name" style={`view-transition-name: project-${project.slug}`}>{project.name}</span>
           <span class="project-desc">{project.description}</span>
         </span>
         <span class="project-meta">

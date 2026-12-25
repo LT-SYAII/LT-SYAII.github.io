@@ -21,10 +21,14 @@ export function fetchRepos(user) {
 }
 
 // Events publik maksimal 300 item (3 halaman x 100) dalam 90 hari terakhir.
+// Mengembalikan null jika seluruh permintaan gagal, supaya pemanggil bisa
+// membedakan gangguan jaringan dari akun yang memang tidak punya event.
 export async function fetchEvents(user) {
   const pages = await Promise.all(
     [1, 2, 3].map((page) => getJSON(`${API}/users/${user}/events/public?per_page=100&page=${page}`))
   );
+  if (pages.every((page) => page === null)) return null;
+
   const seen = new Set();
   const events = [];
   for (const event of pages.filter(Boolean).flat()) {

@@ -21,7 +21,7 @@
         <img class="tech-icon tech-icon-sm" src={iconFor(project.language)} alt="" width="13" height="13" />
         {project.language}
       </p>
-      <h1 class="detail-title">{project.name}</h1>
+      <h1 class="detail-title" style={`view-transition-name: project-${project.slug}`}>{project.name}</h1>
       <p class="detail-lede">{project.description}</p>
     </header>
 
