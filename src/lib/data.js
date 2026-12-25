@@ -26,10 +26,10 @@ Target waktu: ...`;
 
 // Kontak resmi. Nomor WhatsApp memakai format internasional tanpa tanda +.
 export const socials = [
-  { label: 'WhatsApp', handle: WHATSAPP_DISPLAY, url: waLink() },
-  { label: 'Telegram', handle: '@bang_syaii', url: 'https://t.me/bang_syaii' },
-  { label: 'Facebook', handle: 'bang.syaii.sbs', url: 'https://facebook.com/bang.syaii.sbs' },
-  { label: 'GitHub', handle: 'github.com/LT-SYAII', url: 'https://github.com/LT-SYAII' }
+  { label: 'WhatsApp', handle: WHATSAPP_DISPLAY, url: waLink(), icon: 'whatsapp' },
+  { label: 'Telegram', handle: '@bang_syaii', url: 'https://t.me/bang_syaii', icon: 'telegram' },
+  { label: 'Facebook', handle: 'bang.syaii.sbs', url: 'https://facebook.com/bang.syaii.sbs', icon: 'facebook' },
+  { label: 'GitHub', handle: 'github.com/LT-SYAII', url: 'https://github.com/LT-SYAII', icon: 'github' }
 ];
 
 export const capabilities = [
@@ -46,6 +46,7 @@ export const services = [
   {
     slug: 'website',
     index: '01',
+    icon: 'globe',
     title: 'Website & Landing Page',
     summary:
       'Situs profil, portofolio, landing page produk, atau halaman acara. Fokus pada keterbacaan, tampilan responsif, dan struktur yang mudah dipahami mesin pencari.',
@@ -62,6 +63,7 @@ export const services = [
   {
     slug: 'aplikasi-web',
     index: '02',
+    icon: 'code',
     title: 'Aplikasi Web & REST API',
     summary:
       'Aplikasi web dengan login, data pengguna, dashboard, atau REST API. Cocok untuk produk internal, alat kerja tim, atau backend aplikasi.',
@@ -78,6 +80,7 @@ export const services = [
   {
     slug: 'android',
     index: '03',
+    icon: 'phone',
     title: 'Aplikasi Android',
     summary:
       'Aplikasi Android native dengan Kotlin, termasuk aplikasi yang tetap berguna tanpa koneksi internet.',
@@ -96,6 +99,7 @@ export const services = [
   {
     slug: 'bot-otomasi',
     index: '04',
+    icon: 'bot',
     title: 'Bot WhatsApp & Otomasi',
     summary:
       'Bot WhatsApp berbasis Baileys atau otomasi tugas berulang. Dari perintah sederhana sampai alur yang terhubung ke API lain.',
@@ -116,6 +120,7 @@ export const services = [
 export const processSteps = [
   {
     index: '01',
+    icon: 'chat',
     title: 'Ceritakan kebutuhan',
     body:
       'Kirim gambaran singkat lewat WhatsApp atau Telegram: masalah yang ingin diselesaikan, fitur utama, referensi bila ada, dan target waktu.',
@@ -123,6 +128,7 @@ export const processSteps = [
   },
   {
     index: '02',
+    icon: 'clipboard',
     title: 'Sepakati lingkup',
     body:
       'Saya ajukan rencana fitur, pilihan teknologi, estimasi waktu, dan biaya. Pekerjaan dimulai setelah lingkup dan batas revisi disepakati.',
@@ -130,6 +136,7 @@ export const processSteps = [
   },
   {
     index: '03',
+    icon: 'code',
     title: 'Bangun bertahap',
     body:
       'Pekerjaan dikerjakan per bagian. Bila relevan, progres bisa dipantau lewat tautan pratinjau atau repo, dan revisi mengikuti kesepakatan awal.',
@@ -137,6 +144,7 @@ export const processSteps = [
   },
   {
     index: '04',
+    icon: 'package',
     title: 'Serah terima',
     body:
       'Kode sumber, akses, dan panduan singkat diserahkan. Untuk website, situs bisa langsung dipasang di domainmu.',
@@ -188,6 +196,7 @@ export const curatedProjects = [
     slug: 'botwa',
     name: 'botwa',
     kind: 'Bot WhatsApp',
+    icon: 'bot',
     url: 'https://github.com/LT-SYAII/botwa',
     description: 'Bot WhatsApp berbasis Baileys yang ditulis dalam TypeScript. Repo paling ramai di profil GitHub saya.',
     language: 'TypeScript',
@@ -198,6 +207,7 @@ export const curatedProjects = [
     slug: 'kaguyabot',
     name: 'KaguyaBot',
     kind: 'Bot WhatsApp',
+    icon: 'bot',
     url: 'https://github.com/LT-SYAII/KaguyaBot',
     description: 'Bot WhatsApp sederhana berbasis Baileys, ringan dan mudah diubah.',
     language: 'JavaScript',
@@ -208,6 +218,7 @@ export const curatedProjects = [
     slug: 'tikio',
     name: 'tikio',
     kind: 'Website utilitas',
+    icon: 'globe',
     url: 'https://github.com/LT-SYAII/tikio',
     demo: 'https://tikio.syaii.my.id',
     description: 'Pengunduh video dan slide TikTok berbasis Astro. Situsnya bisa dicoba di tikio.syaii.my.id.',
@@ -219,6 +230,7 @@ export const curatedProjects = [
     slug: 'quriva',
     name: 'quriva',
     kind: 'Aplikasi Android',
+    icon: 'phone',
     url: 'https://github.com/LT-SYAII/quriva',
     description: "Aplikasi Al-Qur'an Android open source berbasis Kotlin.",
     language: 'Kotlin',
@@ -229,6 +241,7 @@ export const curatedProjects = [
     slug: 'my-rest-api',
     name: 'my-rest-api',
     kind: 'REST API',
+    icon: 'terminal',
     url: 'https://github.com/LT-SYAII/my-rest-api',
     demo: 'https://my-rest-api-six-phi.vercel.app',
     description: 'REST API Node.js + MongoDB dengan login dan register. Demo live-nya tersedia di Vercel.',
@@ -240,6 +253,7 @@ export const curatedProjects = [
     slug: 'librum',
     name: 'Librum',
     kind: 'Aplikasi Android',
+    icon: 'phone',
     url: 'https://github.com/LT-SYAII/Librum',
     description: 'Pembaca novel offline untuk Android: impor EPUB, PDF, dan TXT, lengkap dengan rak, highlight, catatan, dan statistik baca.',
     language: 'Kotlin',
@@ -249,9 +263,9 @@ export const curatedProjects = [
 ];
 
 export const links = [
-  { label: 'GitHub', url: 'https://github.com/LT-SYAII', display: 'github.com/LT-SYAII' },
-  { label: 'Situs pribadi', url: 'https://bang.syaii.sbs', display: 'bang.syaii.sbs' },
-  { label: 'Tikio', url: 'https://tikio.syaii.my.id', display: 'tikio.syaii.my.id' },
-  { label: 'Demo REST API', url: 'https://my-rest-api-six-phi.vercel.app', display: 'my-rest-api-six-phi.vercel.app' },
-  { label: 'CV', url: '/cv', display: 'baca dan simpan PDF', internal: true }
+  { label: 'GitHub', url: 'https://github.com/LT-SYAII', display: 'github.com/LT-SYAII', icon: 'github' },
+  { label: 'Situs pribadi', url: 'https://bang.syaii.sbs', display: 'bang.syaii.sbs', icon: 'globe' },
+  { label: 'Tikio', url: 'https://tikio.syaii.my.id', display: 'tikio.syaii.my.id', icon: 'external' },
+  { label: 'Demo REST API', url: 'https://my-rest-api-six-phi.vercel.app', display: 'my-rest-api-six-phi.vercel.app', icon: 'terminal' },
+  { label: 'CV', url: '/cv', display: 'baca dan simpan PDF', internal: true, icon: 'file' }
 ];

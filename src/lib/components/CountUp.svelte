@@ -4,7 +4,9 @@
   let { value = 0, duration = 850 } = $props();
 
   let el;
-  let display = $state(Number(value) || 0);
+  const initial = $derived(Number(value) || 0);
+  let display = $state(0);
+  let started = $state(false);
   let inView = $state(false);
   let current = 0;
 
@@ -36,6 +38,7 @@
 
   $effect(() => {
     if (!inView) return;
+    started = true;
     const target = Number(value) || 0;
     if (duration === 0) {
       current = target;
@@ -59,4 +62,4 @@
   });
 </script>
 
-<span bind:this={el} class="count-up">{display}</span>
+<span bind:this={el} class="count-up">{started ? display : initial}</span>

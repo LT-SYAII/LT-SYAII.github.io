@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte';
+  import Icon from './Icon.svelte';
   import { fetchEvents } from '#lib/github.js';
   import { USER } from '#lib/data.js';
   import { reveal } from '#lib/actions/reveal.js';
@@ -17,6 +18,21 @@
     WatchEvent: 'Star',
     CommitCommentEvent: 'Komentar commit',
     MemberEvent: 'Anggota'
+  };
+
+  const TYPE_ICON = {
+    PushEvent: 'code',
+    ReleaseEvent: 'package',
+    PullRequestEvent: 'fork',
+    CreateEvent: 'plus',
+    DeleteEvent: 'trash',
+    ForkEvent: 'fork',
+    PublicEvent: 'globe',
+    IssueCommentEvent: 'chat',
+    IssuesEvent: 'alert',
+    WatchEvent: 'star',
+    CommitCommentEvent: 'chat',
+    MemberEvent: 'users'
   };
 
   const WEEKS = 12;
@@ -208,7 +224,7 @@
 <section class="activity wrap" id="aktivitas" aria-labelledby="aktivitas-title">
   <div class="section-head" use:reveal>
     <div>
-      <p class="section-kicker">05 / Aktivitas</p>
+      <p class="section-kicker"><Icon name="activity" size={13} /> 05 / Aktivitas</p>
       <h2 id="aktivitas-title">Jejak kerja terbaru.</h2>
     </div>
     <p class="section-note">Heatmap dan event publik terakhir dari GitHub Events API. Klik satu hari untuk memfilter daftar.</p>
@@ -238,12 +254,12 @@
   {:else if status === 'error'}
     <div class="activity-error" role="alert">
       <div>
-        <p class="activity-error-title">Aktivitas publik tidak bisa dimuat sekarang.</p>
+        <p class="activity-error-title"><Icon name="alert" size={19} /> Aktivitas publik tidak bisa dimuat sekarang.</p>
         <p class="activity-error-note">Biasanya karena koneksi terputus atau batas permintaan GitHub API. Coba lagi beberapa saat.</p>
       </div>
       <div class="activity-error-actions">
-        <button class="btn btn-solid" onclick={load}>Coba lagi</button>
-        <a class="more" href="https://github.com/{USER}" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">↗</span></a>
+        <button class="btn btn-solid" onclick={load}><Icon name="refresh" size={14} /> Coba lagi</button>
+        <a class="more" href="https://github.com/{USER}" target="_blank" rel="noopener"><Icon name="github" size={15} /> Lihat di GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   {:else}
@@ -288,7 +304,7 @@
           <input id="heat-date" type="date" min={minDate} max={maxDate} value={selectedDate ?? ''} onchange={pickDate} />
         </div>
         <div class="heat-legend">
-          <span>{WEEKS} minggu terakhir</span>
+          <span><Icon name="calendar" size={12} /> {WEEKS} minggu terakhir</span>
           <span class="legend-scale" aria-hidden="true">
             sedikit
             <i class="heat-cell"></i><i class="heat-cell l1"></i><i class="heat-cell l2"></i><i class="heat-cell l3"></i><i class="heat-cell l4"></i>
@@ -299,12 +315,14 @@
 
       <div class="activity-side">
         <p class="activity-summary">
-          <strong>{stats.repos}</strong> repo tersentuh · <strong>{stats.total}</strong> event publik
+          <span class="summary-item"><Icon name="folder" size={12} /> <strong>{stats.repos}</strong> repo tersentuh</span>
+          <span class="summary-sep" aria-hidden="true">·</span>
+          <span class="summary-item"><Icon name="activity" size={12} /> <strong>{stats.total}</strong> event publik</span>
         </p>
 
         {#if selectedDate}
           <div class="activity-filter" aria-live="polite">
-            <span>{selectedLabel}: {dayEvents.length} event</span>
+            <span class="activity-filter-label"><Icon name="filter" size={12} /> {selectedLabel}: {dayEvents.length} event</span>
             <button class="text-btn" onclick={clearSelection}>Tampilkan semua</button>
           </div>
         {/if}
@@ -313,7 +331,7 @@
           <ul class="activity-list">
             {#each visibleEvents as event (event.id)}
               <li>
-                <span class="act-type">{TYPE_LABEL[event.type] ?? event.type}</span>
+                <span class="act-type"><Icon name={TYPE_ICON[event.type] ?? 'activity'} size={13} /> {TYPE_LABEL[event.type] ?? event.type}</span>
                 <span class="act-repo">{repoLabel(event)}</span>
                 <span class="act-time">{timeAgo(event.created_at)}</span>
               </li>
@@ -331,7 +349,7 @@
           <p class="activity-empty-line">Belum ada event publik dalam {WEEKS} minggu terakhir.</p>
         {/if}
 
-        <a class="more" href="https://github.com/{USER}" target="_blank" rel="noopener">Lihat di GitHub <span aria-hidden="true">↗</span></a>
+        <a class="more" href="https://github.com/{USER}" target="_blank" rel="noopener"><Icon name="github" size={15} /> Lihat di GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   {/if}

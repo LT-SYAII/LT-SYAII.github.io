@@ -1,22 +1,23 @@
 <script>
   import { onMount } from 'svelte';
+  import Icon from './Icon.svelte';
   import { socials, waLink } from '#lib/data.js';
 
   const explore = [
-    { label: 'Layanan', href: '/#layanan' },
-    { label: 'Proyek', href: '/#proyek' },
-    { label: 'Cara kerja', href: '/#proses' },
-    { label: 'Stack', href: '/#stack' },
-    { label: 'Aktivitas', href: '/#aktivitas' },
-    { label: 'Tentang', href: '/#tentang' },
-    { label: 'FAQ', href: '/#faq' }
+    { label: 'Layanan', href: '/#layanan', icon: 'layers' },
+    { label: 'Proyek', href: '/#proyek', icon: 'folder' },
+    { label: 'Cara kerja', href: '/#proses', icon: 'route' },
+    { label: 'Stack', href: '/#stack', icon: 'zap' },
+    { label: 'Aktivitas', href: '/#aktivitas', icon: 'activity' },
+    { label: 'Tentang', href: '/#tentang', icon: 'user' },
+    { label: 'FAQ', href: '/#faq', icon: 'help-circle' }
   ];
 
   const more = [
-    { label: 'Kontak', href: '/#kontak' },
-    { label: 'CV', href: '/cv' },
-    { label: 'GitHub', href: 'https://github.com/LT-SYAII', external: true },
-    { label: 'Telegram', href: socials[1].url, external: true }
+    { label: 'Kontak', href: '/#kontak', icon: 'mail' },
+    { label: 'CV', href: '/cv', icon: 'file' },
+    { label: 'GitHub', href: 'https://github.com/LT-SYAII', icon: 'github', external: true },
+    { label: 'Telegram', href: socials[1].url, icon: 'telegram', external: true }
   ];
 
   let year = $state(2026);
@@ -29,30 +30,30 @@
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-lead">
-        <p class="footer-kicker">Freelance web &amp; aplikasi · Terbuka untuk proyek</p>
+        <p class="footer-kicker"><Icon name="spark" size={12} /> Freelance web &amp; aplikasi · Terbuka untuk proyek</p>
         <p class="footer-cta">Dari ide ke website atau aplikasi yang siap dipakai.</p>
         <div class="footer-actions">
-          <a class="footer-cta-btn" href={waLink()} target="_blank" rel="noopener">Chat WhatsApp <span aria-hidden="true">↗</span></a>
-          <a class="footer-link" href="/#layanan">Lihat layanan</a>
+          <a class="footer-cta-btn" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> Chat WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="footer-link" href="/#layanan"><Icon name="layers" size={14} /> Lihat layanan</a>
         </div>
       </div>
 
       <nav class="footer-nav" aria-label="Tautan footer">
         <div>
-          <p class="footer-col-title">Jelajahi</p>
+          <p class="footer-col-title"><Icon name="compass" size={12} /> Jelajahi</p>
           <ul>
             {#each explore as link}
-              <li><a href={link.href}>{link.label}</a></li>
+              <li><a href={link.href}><Icon name={link.icon} size={14} /><span>{link.label}</span></a></li>
             {/each}
           </ul>
         </div>
         <div>
-          <p class="footer-col-title">Lainnya</p>
+          <p class="footer-col-title"><Icon name="layers" size={12} /> Lainnya</p>
           <ul>
             {#each more as link}
               <li>
                 <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
-                  {link.label}{#if link.external}<span aria-hidden="true"> ↗</span>{/if}
+                  <Icon name={link.icon} size={14} /><span>{link.label}</span>{#if link.external}<Icon name="external" size={11} class="footer-ext" />{/if}
                 </a>
               </li>
             {/each}

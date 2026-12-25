@@ -2,6 +2,7 @@
   import { tick } from 'svelte';
   import { fade, fly } from 'svelte/transition';
   import { goto } from '$app/navigation';
+  import Icon from './Icon.svelte';
   import { ui, closePalette, showToast } from '#lib/ui.svelte.js';
   import { toggleTheme } from '#lib/theme.svelte.js';
   import { links, curatedProjects, socials, services, briefTemplate, waLink } from '#lib/data.js';
@@ -9,6 +10,13 @@
   import { copyText } from '#lib/clipboard.js';
 
   const reduceMotion = prefersReducedMotion();
+  const groupIcons = {
+    Navigasi: 'compass',
+    Layanan: 'layers',
+    Proyek: 'folder',
+    Aksi: 'zap',
+    Tautan: 'link'
+  };
 
   const commands = [
     { label: 'Ke bagian atas', group: 'Navigasi', run: () => scrollToId('top') },
@@ -159,10 +167,7 @@
       in:fly={{ y: reduceMotion ? 0 : -10, duration: reduceMotion ? 0 : 180 }}
     >
       <div class="palette-search">
-        <svg class="icon icon-sm palette-prompt" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="m16 16 4 4" />
-        </svg>
+        <Icon name="search" size={15} class="palette-prompt" />
         <input
           bind:this={input}
           bind:value={query}
@@ -182,7 +187,7 @@
               onclick={() => run(command)}
               onmouseenter={() => (index = i)}
             >
-              <span>{command.label}</span>
+              <span class="palette-item-label"><Icon name={groupIcons[command.group] ?? 'spark'} size={15} /><span>{command.label}</span></span>
               <span class="palette-group">{command.group}</span>
             </button>
           </li>

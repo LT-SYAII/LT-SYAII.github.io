@@ -1,12 +1,13 @@
 <script>
   import avatar from '#lib/assets/avatar.png';
+  import Icon from './Icon.svelte';
   import { profile, waLink } from '#lib/data.js';
 
   const facts = [
-    { label: 'Fokus', value: 'Website & aplikasi' },
-    { label: 'Organisasi', value: profile.org },
-    { label: 'GitHub sejak', value: '2024' },
-    { label: 'Status', value: 'Terbuka' }
+    { label: 'Fokus', value: 'Website & aplikasi', icon: 'target' },
+    { label: 'Organisasi', value: profile.org, icon: 'building' },
+    { label: 'GitHub sejak', value: '2024', icon: 'calendar' },
+    { label: 'Status', value: 'Terbuka', icon: 'check-circle' }
   ];
 </script>
 
@@ -24,12 +25,12 @@
 
   <dl class="profile-facts">
     {#each facts as fact}
-      <div class="fact"><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+      <div class="fact"><dt><Icon name={fact.icon} size={13} /> {fact.label}</dt><dd>{fact.value}</dd></div>
     {/each}
   </dl>
 
   <div class="profile-actions">
-    <a class="profile-cta" href={waLink()} target="_blank" rel="noopener">Chat WhatsApp <span aria-hidden="true">↗</span></a>
-    <a class="profile-link" href="https://github.com/LT-SYAII" target="_blank" rel="noopener">Lihat GitHub @LT-SYAII <span aria-hidden="true">↗</span></a>
+    <a class="profile-cta" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /><span class="profile-cta-text">Chat WhatsApp</span><span class="profile-arrow" aria-hidden="true">↗</span></a>
+    <a class="profile-link" href="https://github.com/LT-SYAII" target="_blank" rel="noopener"><Icon name="github" size={15} /><span class="profile-link-text">Lihat GitHub @LT-SYAII</span><span class="profile-arrow" aria-hidden="true">↗</span></a>
   </div>
 </aside>

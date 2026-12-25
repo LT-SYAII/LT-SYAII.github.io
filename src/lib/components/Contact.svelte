@@ -1,4 +1,5 @@
 <script>
+  import Icon from './Icon.svelte';
   import { socials, briefTemplate, waLink } from '#lib/data.js';
   import { reveal } from '#lib/actions/reveal.js';
   import { showToast } from '#lib/ui.svelte.js';
@@ -44,7 +45,7 @@
 <section class="contact wrap" id="kontak" aria-labelledby="kontak-title">
   <div class="section-head" use:reveal>
     <div>
-      <p class="section-kicker">08 / Kontak</p>
+      <p class="section-kicker"><Icon name="mail" size={13} /> 08 / Kontak</p>
       <h2 id="kontak-title">Punya proyek? Mari mulai.</h2>
     </div>
     <p class="section-note">Ceritakan kebutuhan website atau aplikasimu. Kita bahas lingkup, estimasi, dan langkah berikutnya sebelum pekerjaan dimulai.</p>
@@ -54,33 +55,34 @@
     <div class="contact-intro">
       <p class="contact-lede">Kirim gambaran singkat idemu. Tidak perlu brief panjang.</p>
       <div class="contact-actions">
-        <a class="btn btn-solid" href={waLink(waMessage)} target="_blank" rel="noopener">Chat WhatsApp <span class="arrow arrow-up" aria-hidden="true">↗</span></a>
-        <button class="btn btn-ghost contact-vcard" type="button" onclick={saveContact}>Simpan kontak (.vcf) <span class="arrow" aria-hidden="true">↓</span></button>
+        <a class="btn btn-solid" href={waLink(waMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> Chat WhatsApp <span class="arrow arrow-up" aria-hidden="true">↗</span></a>
+        <button class="btn btn-ghost contact-vcard" type="button" onclick={saveContact}><Icon name="download" size={15} /> Simpan kontak (.vcf)</button>
       </div>
 
       <div class="brief-box">
         <div class="brief-head">
-          <p class="brief-title">Template brief singkat</p>
-          <button class="text-btn contact-brief-copy" type="button" onclick={copyBrief}>Salin template</button>
+          <p class="brief-title"><Icon name="clipboard" size={13} /> Template brief singkat</p>
+          <button class="text-btn contact-brief-copy" type="button" onclick={copyBrief}><Icon name="copy" size={12} /> Salin template</button>
         </div>
         <pre class="brief-preview">{briefTemplate}</pre>
       </div>
     </div>
 
     <div class="contact-direct">
-      <p class="contact-direct-label">Kontak langsung</p>
+      <p class="contact-direct-label"><Icon name="send" size={13} /> Kontak langsung</p>
       <ul class="contact-list">
         {#each socials as social}
           <li>
             <a href={social.url} target="_blank" rel="noopener">
+              <span class="contact-icon"><Icon name={social.icon} size={15} /></span>
               <span class="label">{social.label}</span>
               <span class="handle">{social.handle}</span>
-              <span class="arr" aria-hidden="true">↗</span>
+              <span class="arr" aria-hidden="true"><Icon name="external" size={13} /></span>
             </a>
           </li>
         {/each}
       </ul>
-      <p class="contact-note">Proyek open source saya terbuka di GitHub untuk kamu lihat sebelum memulai.</p>
+      <p class="contact-note"><Icon name="github" size={14} /> Proyek open source saya terbuka di GitHub untuk kamu lihat sebelum memulai.</p>
     </div>
   </div>
 </section>

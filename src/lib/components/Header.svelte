@@ -3,6 +3,7 @@
   import { fade, fly } from 'svelte/transition';
   import { afterNavigate } from '$app/navigation';
   import ThemeToggle from './ThemeToggle.svelte';
+  import Icon from './Icon.svelte';
   import { ui, openPalette, openMenu, closeMenu } from '#lib/ui.svelte.js';
   import { prefersReducedMotion } from '#lib/motion.js';
   import { waLink } from '#lib/data.js';
@@ -10,15 +11,15 @@
   const reduceMotion = prefersReducedMotion();
 
   const menuLinks = [
-    { label: 'Layanan', href: '/#layanan' },
-    { label: 'Proyek', href: '/#proyek' },
-    { label: 'Cara kerja', href: '/#proses' },
-    { label: 'Stack', href: '/#stack' },
-    { label: 'Aktivitas', href: '/#aktivitas' },
-    { label: 'Tentang', href: '/#tentang' },
-    { label: 'FAQ', href: '/#faq' },
-    { label: 'Kontak', href: '/#kontak' },
-    { label: 'CV', href: '/cv' }
+    { label: 'Layanan', href: '/#layanan', icon: 'layers' },
+    { label: 'Proyek', href: '/#proyek', icon: 'folder' },
+    { label: 'Cara kerja', href: '/#proses', icon: 'route' },
+    { label: 'Stack', href: '/#stack', icon: 'zap' },
+    { label: 'Aktivitas', href: '/#aktivitas', icon: 'activity' },
+    { label: 'Tentang', href: '/#tentang', icon: 'user' },
+    { label: 'FAQ', href: '/#faq', icon: 'help-circle' },
+    { label: 'Kontak', href: '/#kontak', icon: 'mail' },
+    { label: 'CV', href: '/cv', icon: 'file' }
   ];
 
   let scrolled = $state(false);
@@ -105,14 +106,11 @@
       <a href="/#tentang">Tentang</a>
       <a href="/#kontak">Kontak</a>
       <button class="palette-trigger" onclick={openPalette} aria-label="Buka pencarian">
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="m16 16 4 4" />
-        </svg>
+        <Icon name="search" size={15} />
         <kbd aria-hidden="true">⌘K</kbd>
       </button>
       <ThemeToggle />
-      <a class="nav-cta" href={waLink()} target="_blank" rel="noopener">Diskusi <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={14} /> Diskusi <span aria-hidden="true">↗</span></a>
       <button
         class="menu-toggle"
         bind:this={menuButton}
@@ -120,13 +118,7 @@
         aria-expanded={ui.menuOpen}
         aria-controls="mobile-menu"
       >
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          {#if ui.menuOpen}
-            <path d="M5 5l14 14M19 5 5 19" />
-          {:else}
-            <path d="M4 8h16M4 16h16" />
-          {/if}
-        </svg>
+        <Icon name={ui.menuOpen ? 'close' : 'menu'} size={15} />
         <span>{ui.menuOpen ? 'Tutup' : 'Menu'}</span>
       </button>
     </nav>
@@ -149,10 +141,7 @@
   >
     <div class="wrap menu-sheet-inner">
       <button class="menu-search" onclick={openSearchFromMenu}>
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="m16 16 4 4" />
-        </svg>
+        <Icon name="search" size={15} />
         <span>Cari bagian, proyek, atau tautan</span>
         <kbd aria-hidden="true">⌘K</kbd>
       </button>
@@ -161,17 +150,18 @@
         {#each menuLinks as link, i}
           <a href={link.href} onclick={closeMenu} style="--i: {i}">
             <span class="menu-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span>{link.label}</span>
+            <Icon name={link.icon} size={18} class="menu-link-icon" />
+            <span class="menu-label">{link.label}</span>
             <span class="menu-arrow" aria-hidden="true">→</span>
           </a>
         {/each}
       </nav>
 
       <div class="menu-foot">
-        <a class="menu-wa" href={waLink()} target="_blank" rel="noopener" onclick={closeMenu}>Chat WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="menu-wa" href={waLink()} target="_blank" rel="noopener" onclick={closeMenu}><Icon name="whatsapp" size={15} /> Chat WhatsApp <span aria-hidden="true">↗</span></a>
         <div class="menu-foot-meta">
-          <a href="https://github.com/LT-SYAII" target="_blank" rel="noopener" onclick={closeMenu}>GitHub @LT-SYAII <span aria-hidden="true">↗</span></a>
-          <span>SantaMonica · Sejak 2024</span>
+          <a href="https://github.com/LT-SYAII" target="_blank" rel="noopener" onclick={closeMenu}><Icon name="github" size={14} /> GitHub @LT-SYAII <span aria-hidden="true">↗</span></a>
+          <span class="menu-meta-note"><Icon name="map-pin" size={13} /> SantaMonica · Sejak 2024</span>
         </div>
       </div>
     </div>
