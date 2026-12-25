@@ -2,7 +2,7 @@
 
 Situs portofolio untuk mempromosikan profil GitHub [@LT-SYAII](https://github.com/LT-SYAII), dibangun dengan **SvelteKit** + **adapter-static**, dan dideploy ke **GitHub Pages**.
 
-Live: https://syaii.sang.ceo/
+Live: https://syaii.runs-on.dev/
 
 ## Stack
 
@@ -52,7 +52,7 @@ npm run preview    # cek hasil build
 Workflow `.github/workflows/deploy.yml` otomatis build dan deploy ke GitHub Pages setiap push ke `main`.
 
 - Repo ini adalah GitHub Pages *user site* (`LT-SYAII.github.io`), jadi situs tampil di root tanpa `BASE_PATH`.
-- Custom domain `syaii.sang.ceo` dilayani lewat file `static/CNAME` (DNS: CNAME `syaii` → `lt-syaii.github.io`).
+- Custom domain `syaii.runs-on.dev` dilayani lewat file `static/CNAME` (DNS: A record `syaii` → IP GitHub Pages).
 - Untuk custom domain (misalnya `bang.syaii.sbs`), tambahkan file `static/CNAME` berisi domainnya.
 
 ## Mengubah konten
